@@ -44,7 +44,7 @@ pipeline {
                       -e SONAR_TOKEN="$SONAR_TOKEN" \
                       -v "$WORKSPACE:/usr/src" \
                       sonarsource/sonar-scanner-cli \
-                      -Dsonar.projectKey=takecare \
+                      -Dsonar.projectKey=TakeCare \
                       -Dsonar.projectName=TakeCare \
                       -Dsonar.sources=. \
                       -Dsonar.exclusions=venv/**,**/__pycache__/**,**/migrations/**,**/*report*
