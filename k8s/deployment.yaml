@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: takecare
+  namespace: takecare
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: takecare
+  template:
+    metadata:
+      labels:
+        app: takecare
+    spec:
+      containers:
+        - name: takecare
+          image: 104360117424.dkr.ecr.ap-south-1.amazonaws.com/takecare-app:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DB_HOST
+              value: mariadb
+            - name: DB_NAME
+              value: takecare
+            - name: DB_USER
+              value: takecare_user
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: takecare-secrets
+                  key: DB_PASSWORD
