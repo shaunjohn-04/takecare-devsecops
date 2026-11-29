@@ -25,15 +25,15 @@ pipeline {
             }
         }
 
-        stage('Dependency Scan - pip-audit') {
-            steps {
-                sh '''
-                docker run --rm \
-                  -v "$WORKSPACE:/src" -w /src python:3.9-slim \
-                  sh -c "pip install -q pip-audit && pip-audit -r requirements.txt -f json -o dependency-report.json || true"
-                '''
-            }
-        }
+       stage('Dependency Scan - pip-audit') {
+    steps {
+        sh '''
+        docker run --rm \
+          -v "$WORKSPACE:/src" -w /src python:3.9-slim \
+          sh -c "apt-get update -qq && apt-get install -y -qq pkg-config default-libmysqlclient-dev gcc > /dev/null && pip install -q pip-audit && pip-audit -r requirements.txt -f json -o dependency-report.json || true"
+        '''
+    }
+}
 
         stage('SonarQube Analysis') {
             steps {
