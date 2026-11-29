@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: takecare
-          image: 104360117424.dkr.ecr.ap-south-1.amazonaws.com/takecare-app:9
+          image: 104360117424.dkr.ecr.ap-south-1.amazonaws.com/takecare-app:10
           ports:
             - containerPort: 8000
           env:
